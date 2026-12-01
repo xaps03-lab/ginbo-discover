@@ -1,18 +1,19 @@
+import { marketDrinks } from './market.js';
+
 export const axes = ['Sweetness', 'Acidity', 'Intensity', 'Adventurousness'];
 export const flavours = ['Citrus', 'Herbal', 'Fruity', 'Bitter', 'Floral', 'Spiced'];
 const iba = (slug) => 'https://iba-world.com/iba-cocktail/' + slug + '/';
-export const drinks = [
-  { id: 'daiquiri', name: 'Daiquiri', style: 'Lime-led & crisp', glass: 'coupe', colour: '#cec57e', profile: [2,5,3,2], tags: ['Citrus'], ingredients: ['White Cuban rum','Fresh lime juice','Superfine sugar'], description: 'Fresh lime leads, with just enough sweetness to balance its sharp edge.', method: 'Dissolve the sugar with the other ingredients, shake with ice and strain into a chilled glass.', source: iba('daiquiri') },
-  { id: 'negroni', name: 'Negroni', style: 'Bitter & botanical', glass: 'rocks', colour: '#c86242', profile: [2,1,5,4], tags: ['Bitter','Herbal','Citrus'], ingredients: ['Gin','Campari','Sweet red vermouth','Orange'], description: 'Bitters and botanicals make for a bold, lingering sip, with orange on the nose.', method: 'Stir equal parts gin, Campari and sweet red vermouth over ice. Finish with orange.', source: iba('negroni') },
-  { id: 'mojito', name: 'Mojito', style: 'Minty & bright', glass: 'high', colour: '#92a77a', profile: [3,4,2,1], tags: ['Herbal','Citrus'], ingredients: ['White Cuban rum','Fresh lime juice','Mint','White cane sugar','Soda water'], description: 'Fresh mint, lime and bubbles give this long drink a light, bright finish.', method: 'Combine mint, sugar and lime. Add ice, rum and soda water and stir lightly.', source: iba('mojito') },
+export const demoIdeas = [
   { id: 'pear', name: 'Pear & Jasmine Fizz', style: 'Soft, floral & sparkling', glass: 'high', colour: '#c9ae63', profile: [5,1,1,2], tags: ['Fruity','Floral'], ingredients: ['Pear nectar','Jasmine tea','Soda water'], description: 'Ripe pear softens the jasmine. Soda lifts the aroma and keeps the finish light.', method: 'Combine chilled tea and pear nectar over ice, then top with soda.', alcoholFree: true },
   { id: 'hibiscus', name: 'Hibiscus & Ginger', style: 'Tart, spiced & vivid', glass: 'rocks', colour: '#bf5470', profile: [1,5,5,5], tags: ['Floral','Spiced','Citrus'], ingredients: ['Hibiscus infusion','Ginger','Lime','Soda water'], description: 'Tart hibiscus and fresh lime meet the heat of ginger.', method: 'Mix chilled hibiscus infusion with ginger and lime. Top with soda.', alcoholFree: true },
   { id: 'peach', name: 'Peach & Basil Cooler', style: 'Ripe fruit & fresh herbs', glass: 'coupe', colour: '#de9a69', profile: [5,3,2,4], tags: ['Fruity','Herbal'], ingredients: ['Peach purée','Basil','Lemon juice','Soda water'], description: 'Sweet peach meets fragrant basil, with a bright edge of lemon.', method: 'Shake peach, basil and lemon with ice. Strain and finish with soda.', alcoholFree: true }
 ];
 
+export const drinks = [...marketDrinks, ...demoIdeas];
+
 export function recommend(values, selected) {
   const weights = [3,3,2,2];
-  return drinks.map((drink) => {
+  return marketDrinks.map((drink) => {
     const gaps = drink.profile.map((value, i) => Math.abs(value - values[i]));
     const shared = selected.filter((tag) => drink.tags.includes(tag));
     const distance = gaps.reduce((total, gap, i) => total + gap * weights[i], 0);

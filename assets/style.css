@@ -185,3 +185,47 @@ dialog::backdrop{background:#090705c4}
   .explore-grid>a{min-height:57px;padding:8px 13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* June 2025 collection */
+.archive-note{margin:12px 0;color:var(--muted);font-size:.87rem}
+.historical-price,.order-list small.historical-price{color:var(--gold);font-size:.82rem}
+.detail-price{margin-top:12px}
+.price-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.86rem;color:var(--cream);cursor:pointer}
+.price-toggle input{width:18px;height:18px;accent-color:var(--gold)}
+.menu-controls,.story-teaser{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.menu-controls{margin-bottom:15px}
+.menu-controls .filters{margin:0}
+.story-teaser{border-color:#40564a;background:#202e27}
+.story-teaser div p+p{margin-top:3px}
+.menu-values{margin-top:24px}
+.menu-values summary{cursor:pointer;min-height:28px;font:1.55rem var(--serif)}
+.menu-values summary+p{margin-top:14px}
+.menu-values dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:0}
+.menu-values dt{color:var(--gold);font-weight:650}
+.menu-values dd{margin:0;color:var(--muted);font-size:.9rem}
+.catalogue-title{margin:16px 0 8px}
+.order-layout .order-summary{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.drink-art .ingredient-motif{position:absolute;right:9%;bottom:14%;width:34px;height:34px;color:var(--drink);opacity:.85}
+.ingredient-motif{pointer-events:none}
+.menu-story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:16px;overflow:hidden;background:#f1e8d2;color:#23372b;border:1px solid #6f6045}
+.story-copy{padding:clamp(22px,6vw,72px);animation:story-in .45s ease-out both}
+.story-copy .eyebrow{color:#4d664f}
+.story-copy h1{font-size:clamp(2.15rem,5vw,4.2rem);margin:.24em 0 .45em}
+.story-copy p:not(.eyebrow){color:#344539}
+.story-copy p+p{margin-top:12px}
+.story-copy .story-lead{font:clamp(1.11rem,2.4vw,1.45rem)/1.3 var(--serif)}
+.story-copy .btn{margin-top:20px;background:#233b30;border-color:#233b30;color:#f5ebd6}
+.story-copy .btn:hover{background:#355243;border-color:#355243}
+.story-copy .btn:focus-visible{outline-color:#335747}
+.story-copy .story-note{margin-top:14px;font-size:.81rem}
+.story-art{display:grid;grid-template-columns:repeat(2,1fr);align-content:center;justify-items:center;gap:clamp(6px,3vw,30px);padding:clamp(14px,4vw,52px);background:radial-gradient(ellipse at 48% 49%,#3b5340,#1d342a 75%);color:#e2bf87}
+.story-art .ingredient-motif{width:min(100%,125px);height:auto;padding:clamp(12px,2.4vw,36px);border:1px solid #c5a26d75;border-radius:50%;animation:story-in .6s .12s both}
+.story-art .ingredient-motif:first-child{grid-column:span 2;color:#d4dfba}
+.story-art .ingredient-motif:last-child{color:#e8c28e}
+@keyframes story-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+  .menu-story{grid-template-columns:1fr}
+  .story-art{grid-template-columns:repeat(3,1fr)}
+  .story-art .ingredient-motif:first-child{grid-column:auto}
+  .story-art .ingredient-motif{width:min(100%,65px);padding:13px}
+  .order-layout .order-summary{position:static;max-height:none;overflow:visible}
+}
